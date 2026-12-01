@@ -3,7 +3,7 @@ title: No sticky PR comment in pr mode
 description: pr mode writes only the job summary; a sticky, updatable PR comment was anticipated but is not implemented.
 type: Limitation
 status: stable
-bounds: ../modules/marketplace-manager.md
+x-okfit-bounds: ../modules/marketplace-manager.md
 tags: [observability]
 generated:
   by: okfit/claude-code
@@ -15,7 +15,7 @@ sources:
   - id: pull-request-comment
     resource: ../../.repos/effected/packages/github/src/PullRequestComment.ts
     last_modified: 2026-09-13T00:00:00Z
-integrity:
+x-okfit-integrity:
   generated:
     body: bde23d1b6082145b
 ---

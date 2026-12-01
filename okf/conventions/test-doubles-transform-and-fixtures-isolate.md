@@ -16,7 +16,7 @@ sources:
     resource: ../../__test__/services/ManifestValidator.test.ts
   - id: post-test
     resource: ../../__test__/post.test.ts
-integrity:
+x-okfit-integrity:
   generated:
     body: de107ed34bf26997
 ---

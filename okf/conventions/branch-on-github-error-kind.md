@@ -18,7 +18,7 @@ sources:
     resource: ../../.repos/effected/packages/github/src/GitBranch.ts
   - id: pull-request
     resource: ../../.repos/effected/packages/github/src/PullRequest.ts
-integrity:
+x-okfit-integrity:
   generated:
     body: b61cc8b1afe3888a
 ---

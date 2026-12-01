@@ -16,7 +16,7 @@ sources:
   - id: action-contract-test
     resource: ../../__test__/action-contract.test.ts
     last_modified: 2026-09-13T00:00:00Z
-integrity:
+x-okfit-integrity:
   generated:
     body: 6d278e53d576f9f8
 ---

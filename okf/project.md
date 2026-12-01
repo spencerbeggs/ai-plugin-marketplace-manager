@@ -6,7 +6,7 @@ status: stable
 generated:
   by: okfit/claude-code
   at: 2026-11-08T21:14:02Z
-integrity:
+x-okfit-integrity:
   generated:
     body: 1729684ada28bfe1
 ---

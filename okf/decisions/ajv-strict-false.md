@@ -21,7 +21,7 @@ verified:
     at: 2026-09-17T19:22:49Z
   - by: human:spencer
     at: 2026-11-01T19:17:03Z
-integrity:
+x-okfit-integrity:
   generated:
     body: 33524b3ed0618fd0
   verified:

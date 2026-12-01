@@ -10,7 +10,7 @@ generated:
 tags:
   - architecture
   - testing
-integrity:
+x-okfit-integrity:
   generated:
     body: ae8834e0e496404e
 ---

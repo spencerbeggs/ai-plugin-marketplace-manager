@@ -2,7 +2,7 @@
 type: Interface
 title: Result Output
 description: The structured `result` output and its convenience scalars.
-kind: wire
+x-okfit-kind: wire
 resource: ../../schemas/2.0/output.json
 status: stable
 generated:
@@ -11,7 +11,7 @@ generated:
 tags:
   - architecture
   - observability
-integrity:
+x-okfit-integrity:
   generated:
     body: 08b1ee1df41ae298
 ---

@@ -3,7 +3,7 @@ title: The pr-mode head branch is action-owned
 description: A commit pushed onto the fixed pr-mode head branch is discarded on the next run, by design.
 type: Limitation
 status: stable
-bounds: ../modules/marketplace-manager.md
+x-okfit-bounds: ../modules/marketplace-manager.md
 tags: [ci]
 generated:
   by: okfit/claude-code
@@ -12,7 +12,7 @@ sources:
   - id: manifest-committer
     resource: ../../src/services/ManifestCommitter.ts
     last_modified: 2026-09-13T00:00:00Z
-integrity:
+x-okfit-integrity:
   generated:
     body: b68019384ee5dcae
 ---

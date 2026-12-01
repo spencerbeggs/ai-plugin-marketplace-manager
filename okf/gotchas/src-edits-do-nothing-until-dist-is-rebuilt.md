@@ -18,7 +18,7 @@ sources:
     last_modified: 2026-09-13T00:00:00Z
   - id: silk-update-workflow
     resource: ../../.github/workflows/silk-update.yml
-integrity:
+x-okfit-integrity:
   generated:
     body: 68089e8d7034db10
 ---

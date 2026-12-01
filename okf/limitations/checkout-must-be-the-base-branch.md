@@ -3,7 +3,7 @@ title: Checkout must be the base branch
 description: base-branch pointed at a ref other than the checked-out one produces a tree derived from the wrong ref.
 type: Limitation
 status: stable
-bounds: ../interfaces/action-inputs.md
+x-okfit-bounds: ../interfaces/action-inputs.md
 tags: [ci]
 generated:
   by: okfit/claude-code
@@ -15,7 +15,7 @@ sources:
   - id: program
     resource: ../../src/program.ts
     last_modified: 2026-09-13T00:00:00Z
-integrity:
+x-okfit-integrity:
   generated:
     body: 048cec1e1a41c378
 ---

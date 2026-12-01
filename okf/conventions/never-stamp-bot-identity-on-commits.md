@@ -16,7 +16,7 @@ sources:
     resource: ../../__test__/services/ManifestCommitter.test.ts
   - id: report
     resource: ../../src/report.ts
-integrity:
+x-okfit-integrity:
   generated:
     body: 5c6e92869f41c599
 ---

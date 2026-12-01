@@ -6,7 +6,7 @@ resource: ../../src/schema
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-11-05T23:25:35Z
+  at: 2026-12-01T22:32:50Z
 sources:
   - id: input-schema
     resource: ../../src/schema/input.ts
@@ -23,9 +23,9 @@ sources:
 tags:
   - architecture
   - testing
-integrity:
+x-okfit-integrity:
   generated:
-    body: 9143ac8b3d96ecd7
+    body: 10cc1374e0429c41
 ---
 
 # Effect Schemas
@@ -111,9 +111,11 @@ carries are one derivation, not two that must agree. The config lives under
 `lib/scripts/` because `src/` is action source only, so the package scripts
 pass its path explicitly instead of relying on the CLI's upward discovery.
 
-Both entries are `published: false`, because the `2.0` documents have not
+Both entries carry `drift: "open"`, because the `2.0` documents have not
 been published yet, so a contract change regenerates the file in place
-instead of demanding a bump. Once an entry is `published: true`, a
+instead of demanding a bump. Once the label is published the key is
+deleted, the entry falls back to the default `"semantic"` rules
+(annotations write, a contract change needs a bump), and a
 contract-class change at that label is answered by bumping
 `OUTPUT_SCHEMA_VERSION` and keeping the old label in `OUTPUT_SCHEMA_VERSIONS`
 as a frozen file — see

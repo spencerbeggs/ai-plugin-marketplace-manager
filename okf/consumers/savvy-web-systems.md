@@ -2,12 +2,12 @@
 type: Consumer
 title: savvy-web/systems
 description: A workflow that repins Claude Code plugins via this action on manual dispatch or a repository_dispatch event. Still runs v1; a v2 migration is pending.
-repository: savvy-web/systems
+x-okfit-repository: savvy-web/systems
 status: stable
 generated:
   by: okfit/claude-code
   at: 2026-11-01T19:21:18Z
-integrity:
+x-okfit-integrity:
   generated:
     body: 50511ba1e766930d
 ---

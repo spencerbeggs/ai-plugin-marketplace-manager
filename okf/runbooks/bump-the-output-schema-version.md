@@ -13,16 +13,16 @@ sources:
     title: "OUTPUT_SCHEMA_VERSION and OUTPUT_SCHEMA_VERSIONS"
   - id: schemastore-config
     resource: ../../lib/scripts/schemastore.config.ts
-    title: "the published flag per entry"
+    title: "the drift rules per entry"
   - id: schemastore-readme
     resource: npm:@effected/schemastore
     title: "drift policy, frozen labels, and exit codes"
 generated:
   by: okfit/claude-code
-  at: 2026-11-05T23:25:35Z
-integrity:
+  at: 2026-12-01T22:32:50Z
+x-okfit-integrity:
   generated:
-    body: a1ac8a2434b0c996
+    body: 49b0a6dfe4bfc118
 ---
 
 # Bump the output schema version
@@ -32,11 +32,12 @@ integrity:
 Either of:
 
 - `pnpm schema:build` (or `pnpm schema:check`) exits `1` reporting **drift**
-  on `output` or `input` — the entry is `published: true` in
-  `lib/scripts/schemastore.config.ts`[^schemastore-config] and the
-  regenerated document's contract differs from the committed one. The error
-  line names the `$id`, the change class, the current label, and the
-  suggested next label.[^schemastore-readme]
+  on `output` or `input` — the entry has no `drift` key in
+  `lib/scripts/schemastore.config.ts`[^schemastore-config], so it is held to
+  the default `"semantic"` rules, and the regenerated document's contract
+  differs from the committed one. The error line names the `$id`, the change
+  class, the current label, and the suggested next label; each schema's
+  status line shows the rules it was held to (`[rules semantic]`).[^schemastore-readme]
 - You have made a contract-shaped change to `ReportOutput`
   (`src/schema/report-output.ts`) or `JsonInput` (`src/schema/input.ts`) —
   adding, removing, or retyping a field, changing an enum's members, or
@@ -45,12 +46,14 @@ Either of:
   depend on.
 
 For a label no payload has been emitted against, no bump is needed:
-`published: false` lets `pnpm schema:build` rewrite the document in place at
+`drift: "open"` lets `pnpm schema:build` rewrite the document in place at
 the same label. That is the state today: the `2.0` documents have not been
-published yet, so both config entries are `published: false`
-(`lib/scripts/schemastore.config.ts:66`, `71`) and `1.0` is the frozen v1
-label. This runbook is for the moment a label has been published and its
-entry flipped to `published: true`.
+published yet, so both config entries carry `drift: "open"`
+(`lib/scripts/schemastore.config.ts:67`, `72`; the check prints
+`[rules open]`) and `1.0` is the frozen v1 label. This runbook is for the
+moment a label has been published and the `drift` key deleted from its
+entries, so they fall back to the default `"semantic"` rules: annotations
+write, a contract change needs a bump.
 
 ## Steps
 
@@ -76,8 +79,10 @@ entry flipped to `published: true`.
      the hosting (`repo`, `branch`, or `path` in `HostedSchema.github`)
      therefore moves every frozen label's `$id` and is a re-publish event
      for all of them.
-   Leave `published: true` on the entries — a new label has no predecessor
-   on disk, so its first write is `created`, never drift.
+   Leave the entries without a `drift` key — a new label has no predecessor
+   on disk, so its first write is `created`, never drift. Restore
+   `drift: "open"` only if the new label should iterate in place before it
+   ships.
 3. Run `pnpm schema:build`. The new label writes
    `schemas/<version>/output.json` and `schemas/<version>/input.json`; the
    previous label's files under `schemas/<old-version>/` are untouched.
@@ -94,12 +99,14 @@ entry flipped to `published: true`.
 6. Add a changeset describing the schema version bump — the emitted
    `$schema` value changes, which consumers see.
 
-**The `--force` escape hatch** (`pnpm schema:build --force`, sugar for
-`--drift=allow`) rewrites a published document in place at the **same**
-label instead of writing a new one — skip it unless you are repairing a
-document whose committed text no longer parses. Using it against a label
-consumers already depend on breaks every consumer pinned to that version's
-`$schema` URL.
+**The one-run overrides** rewrite a published document in place at the
+**same** label instead of writing a new one: `pnpm schema:build --drift=open`
+holds every schema to the `"open"` rules for that run (`--force` is its
+shorthand), and `--allow=contract` or `--allow=annotations` (repeatable)
+writes every change of that kind whatever the rules say. Skip them unless
+you are repairing a document whose committed text no longer parses. Using
+either against a label consumers already depend on breaks every consumer
+pinned to that version's `$schema` URL.
 
 ## End state
 

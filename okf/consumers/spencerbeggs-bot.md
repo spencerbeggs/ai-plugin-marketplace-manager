@@ -2,7 +2,7 @@
 type: Consumer
 title: spencerbeggs/bot
 description: A workflow that repins Claude Code plugins via this action on manual dispatch or a repository_dispatch event. Still runs v1; a v2 migration is pending.
-repository: spencerbeggs/bot
+x-okfit-repository: spencerbeggs/bot
 status: stable
 generated:
   by: okfit/claude-code
@@ -12,7 +12,7 @@ sources:
     resource: conversation with the repository owner
     title: "v2 design doc's consumer follow-up list"
     last_modified: 2026-09-23T00:00:00Z
-integrity:
+x-okfit-integrity:
   generated:
     body: d0d83cd0d71f1d0b
 ---

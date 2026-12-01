@@ -10,7 +10,7 @@ generated:
 tags:
   - dx
   - testing
-integrity:
+x-okfit-integrity:
   generated:
     body: ca9ab7eb86cfc2b9
 ---

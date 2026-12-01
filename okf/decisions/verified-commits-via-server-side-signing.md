@@ -37,13 +37,15 @@ verified:
     at: 2026-11-01T19:17:03Z
   - by: human:spencer
     at: 2026-11-01T19:24:45Z
-integrity:
+  - by: human:spencer
+    at: 2026-12-01T22:31:46Z
+x-okfit-integrity:
   generated:
     body: 641331757db4ca7a
   verified:
     by: human:spencer
-    at: 2026-11-01T19:24:45Z
-    content: 314d0dc7288e0e7d
+    at: 2026-12-01T22:31:46Z
+    content: c4ceaa6be18d3058
 ---
 
 # Verified commits via server-side signing
