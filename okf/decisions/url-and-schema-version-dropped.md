@@ -22,7 +22,7 @@ generated:
 verified:
   - by: human:spencer
     at: 2026-11-01T19:17:03Z
-integrity:
+x-okfit-integrity:
   generated:
     body: 301b46944f1bb875
   verified:

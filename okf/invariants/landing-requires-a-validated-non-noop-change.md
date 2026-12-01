@@ -20,7 +20,7 @@ sources:
 generated:
   by: okfit/claude-code
   at: 2026-09-23T21:08:46Z
-integrity:
+x-okfit-integrity:
   generated:
     body: 5ca6b0e4fe29a0aa
 ---

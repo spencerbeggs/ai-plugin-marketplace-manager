@@ -18,7 +18,7 @@ generated:
 verified:
   - by: human:spencer
     at: 2026-11-01T19:17:03Z
-integrity:
+x-okfit-integrity:
   generated:
     body: dd86d86c936b8f23
   verified:

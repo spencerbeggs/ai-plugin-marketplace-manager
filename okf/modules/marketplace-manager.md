@@ -2,14 +2,14 @@
 type: Module
 title: marketplace-manager
 description: The GitHub Action's src/ tree — the three-phase lifecycle, the per-marketplace program.ts orchestration pipeline, layer composition, and the landing/mode split.
-kind: action
+x-okfit-kind: action
 resource: ../../src
 status: stable
 generated:
   by: okfit/claude-code
   at: 2026-11-21T21:05:58Z
 tags: [architecture]
-integrity:
+x-okfit-integrity:
   generated:
     body: df77712590952ea6
 ---

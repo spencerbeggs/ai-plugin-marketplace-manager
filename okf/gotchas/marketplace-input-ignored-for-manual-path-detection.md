@@ -16,7 +16,7 @@ sources:
 generated:
   by: okfit/claude-code
   at: 2026-09-23T20:44:15Z
-integrity:
+x-okfit-integrity:
   generated:
     body: c373473075213c08
 ---

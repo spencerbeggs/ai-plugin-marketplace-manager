@@ -19,7 +19,7 @@ sources:
     resource: ../../src/marketplaces.ts
   - id: manifest-validator-test
     resource: ../../__test__/services/ManifestValidator.test.ts
-integrity:
+x-okfit-integrity:
   generated:
     body: 9b3742d64f265d87
 ---

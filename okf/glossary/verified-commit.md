@@ -7,7 +7,7 @@ generated:
   by: okfit/claude-code
   at: 2026-11-01T19:21:18Z
 tags: [security]
-integrity:
+x-okfit-integrity:
   generated:
     body: 1889aed0de551db4
 ---

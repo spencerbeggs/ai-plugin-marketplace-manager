@@ -21,7 +21,7 @@ sources:
     resource: ../../vitest.setup.ts
   - id: env-test
     resource: ../../__test__/env.test.ts
-integrity:
+x-okfit-integrity:
   generated:
     body: 0d243704af5a36b1
 ---

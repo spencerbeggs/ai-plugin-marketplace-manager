@@ -2,7 +2,7 @@
 type: Interface
 title: Action Inputs
 description: The consumer-side input contract for the action's manual and json paths.
-kind: config
+x-okfit-kind: config
 resource: ../../action.yml
 status: stable
 generated:
@@ -11,7 +11,7 @@ generated:
 tags:
   - architecture
   - dx
-integrity:
+x-okfit-integrity:
   generated:
     body: 1999bed32d48995c
 ---

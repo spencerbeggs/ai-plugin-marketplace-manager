@@ -27,7 +27,7 @@ generated:
 verified:
   - by: human:spencer
     at: 2026-11-01T19:17:03Z
-integrity:
+x-okfit-integrity:
   generated:
     body: 3b3df6a57d2e8e20
   verified:

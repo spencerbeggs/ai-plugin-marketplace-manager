@@ -7,6 +7,42 @@
 * Updated Re-pin Vendored Source on Dependency Bump
 * Updated Version the JSON Schema documents under their own path per label
 * Updated pre failed for every consumer once the App gained a second installation
+* Updated A pr-mode head carries exactly one commit, rooted at base
+* Updated A renamed input silently takes the default
+* Updated Action Contract
+* Updated Action Inputs
+* Updated Branch on GitHubError.kind, never on message prose
+* Updated Checkout must be the base branch
+* Updated Commit calls carry no identity
+* Updated Dry-run is an early-return guard, not the kit's DryRun service
+* Updated Explicit values only, no release lookup
+* Updated Fixed manifest paths per marketplace, no discovery
+* Updated Keep the Action Contract in Sync
+* Updated Keep the entry-point guard and the env strip together
+* Updated Landing requires a non-empty array of validated, non-no-op changes
+* Updated Multi-marketplace repins land as one commit, not one per file
+* Updated Never stamp bot identity on commits
+* Updated No sticky PR comment in pr mode
+* Updated PR head re-rooted onto base in one ref move
+* Updated Repository renamed at v2; frozen 1.0 schema $ids rewritten, not dropped
+* Updated Result Output
+* Updated Schema.NonEmptyArray no longer fails the ajv strict gate (resolved upstream)
+* Updated Test doubles transform; fixtures isolate one field
+* Updated The json input is a plugins envelope, not a bare array
+* Updated The pr-mode head branch is action-owned
+* Updated Validate the result before landing
+* Updated Verified commits via server-side signing
+* Updated ai-plugin-marketplace-manager
+* Updated ajv runs with strict false against the bundled SchemaStore schema
+* Updated marketplace looks like a manual-path signal and isn't
+* Updated marketplace-manager
+* Updated patch
+* Updated post revokes the installation token first
+* Updated savvy-web/systems
+* Updated spencerbeggs/bot
+* Updated src edits do nothing until dist is rebuilt
+* Updated url input and in-band schemaVersion dropped
+* Updated verified commit
 
 ## 2026-11-21
 
