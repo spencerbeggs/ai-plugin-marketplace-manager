@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-01
+
+* Updated Bump the output schema version
+* Updated Effect Schemas
+* Updated Re-pin Vendored Source on Dependency Bump
+* Updated Version the JSON Schema documents under their own path per label
+* Updated pre failed for every consumer once the App gained a second installation
+
 ## 2026-11-21
 
 * Updated Action Contract

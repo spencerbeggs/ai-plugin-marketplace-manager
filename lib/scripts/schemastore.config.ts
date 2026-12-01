@@ -61,14 +61,15 @@ export default defineSchemastore({
 			hosted: OutputSchemaIdentity,
 			// A single label until one is published: a second label is appended
 			// only once the first has shipped and its file is frozen on disk.
-			// `published: false` (the default) lets a contract change at this label
-			// regenerate the file in place instead of demanding a bump.
-			published: false,
+			// `drift: "open"` lets a contract change at this label regenerate the
+			// file in place instead of demanding a bump; delete it to fall back to
+			// the default `"semantic"` rules (a contract change needs a bump).
+			drift: "open",
 		},
 		[InputSchemaIdentity.name]: {
 			schema: JsonInput,
 			hosted: InputSchemaIdentity,
-			published: false,
+			drift: "open",
 		},
 	},
 });

@@ -6,13 +6,13 @@ status: stable
 stale_after: 2026-12-12T00:00:00Z
 generated:
   by: okfit/claude-code
-  at: 2026-10-27T19:42:51Z
+  at: 2026-12-01T22:32:50Z
 tags:
   - deps
   - dx
-integrity:
+x-okfit-integrity:
   generated:
-    body: 21a9a4621dea6fd3
+    body: ec3600478d7fffc0
 ---
 
 # Re-pin Vendored Source on Dependency Bump
@@ -29,10 +29,10 @@ silk tool (or `/silk:repos`) to re-pin, not raw `git`.
 `.repos/config.json` pinned `effect` at `effect@4.0.0-rc.115` and `effected`
 at `@effected/github-actions@0.13.0`, while `pnpm-lock.yaml` had already
 moved to `effect@4.0.0-rc.118` (`pnpm-lock.yaml:2057`) and
-`@effected/github-actions@0.19.0` (`pnpm-lock.yaml:643`). Both pins have
-since been re-synced: `.repos/config.json` now reads `effect@4.0.0-rc.118`
-(`.repos/config.json:5`) and `@effected/github-actions@0.19.0`
-(`.repos/config.json:16`), matching the lockfile in both cases. This is the
+`@effected/github-actions@0.19.0` (`pnpm-lock.yaml:643`). Both pins were
+then re-synced to `effect@4.0.0-rc.118` and `@effected/github-actions@0.19.0`
+(the `ref` fields at `.repos/config.json:5` and `:16`), matching the
+lockfile in both cases. This is the
 rule in practice — check `.repos/config.json`'s `ref` fields against
 `pnpm-lock.yaml`'s installed versions, and let the vendored checkout follow
 the installed version, never the other way around.

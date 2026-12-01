@@ -40,6 +40,7 @@
 		"@effected/github-actions": "catalog:effected",
 		"@effected/jsonc": "catalog:effected",
 		"@effected/schemastore": "catalog:effected",
+		"ajv": "^8.20.0",
 		"effect": "catalog:effected"
 	},
 	"devDependencies": {

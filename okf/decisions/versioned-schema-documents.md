@@ -18,7 +18,7 @@ sources:
     title: "Leg 3 — the prose that quotes the derived URLs"
 generated:
   by: okfit/claude-code
-  at: 2026-11-05T23:25:35Z
+  at: 2026-12-01T22:31:46Z
 verified:
   - by: human:spencer
     at: 2026-09-17T19:22:49Z
@@ -28,13 +28,15 @@ verified:
     at: 2026-11-01T19:17:03Z
   - by: human:spencer
     at: 2026-11-05T23:22:15Z
-integrity:
+  - by: human:spencer
+    at: 2026-12-01T22:31:46Z
+x-okfit-integrity:
   generated:
-    body: 5ebede4e31b84d0a
+    body: 53e1a60e19c8ce80
   verified:
     by: human:spencer
-    at: 2026-11-05T23:22:15Z
-    content: f93e0e47caa975b5
+    at: 2026-12-01T22:31:46Z
+    content: 464e324cc47b1df5
 ---
 
 # Version the JSON Schema documents under their own path per label
@@ -76,26 +78,28 @@ name, versions, current, appendVersion: false })`
 values' `$id` getters (`src/schema/report-output.ts:14`,
 `src/schema/input.ts:55`), and `lib/scripts/schemastore.config.ts`[^schemastore-config]
 receives the same values as each entry's `hosted`
-(`lib/scripts/schemastore.config.ts:58-73`) — so the URL a payload carries
+(`lib/scripts/schemastore.config.ts:58-74`) — so the URL a payload carries
 and the `$id` the CLI writes are one derivation rather than two that must
 agree. `defineSchemastore` rejects an entry keyed by anything other than its
 identity's `name`.
 
 Generation is `effected schema` over that config: `pnpm
 schema:build` writes, `pnpm schema:check` is the identical walk with no
-writes and the CI gate (`package.json:22`, `29-30`). Each entry carries
-`published`. A label consumers depend on is `published: true`, and the
-drift policy then refuses to rewrite its file in place when the change is a
-contract change — a removed or renamed field, a changed type — failing with
-a line that names the `$id`, the change, and the suggested next label. The
-response to a genuine contract break is bumping `OUTPUT_SCHEMA_VERSION`
+writes and the CI gate (`package.json:22`, `29-30`). Each entry states its
+drift rules. A label consumers depend on carries no `drift` key, so it is
+held to the default `"semantic"` rules: an annotation-only change still
+writes, but the CLI refuses to rewrite the file in place when the change is
+a contract change — a removed or renamed field, a changed type — failing
+with a line that names the `$id`, the change, and the suggested next label.
+The response to a genuine contract break is bumping `OUTPUT_SCHEMA_VERSION`
 (which moves `SCHEMA_URL`, `INPUT_SCHEMA_URL`, and both entries' current
 label together) while keeping the old label in `OUTPUT_SCHEMA_VERSIONS`,
 which writes new files at the new version's path and leaves the published
 ones untouched as frozen files the CLI verifies but never regenerates.
-`published: false` — the state today, since the `2.0` documents have not
-been published yet (`lib/scripts/schemastore.config.ts:66`, `71`) — lets the
-current label iterate in place; `1.0` is frozen regardless of the flag.
+`drift: "open"` — the state today, since the `2.0` documents have not
+been published yet (`lib/scripts/schemastore.config.ts:67`, `72`) — lets the
+current label iterate in place, and deleting the key is what marks the
+label published; `1.0` is frozen whatever the current label's rules say.
 
 The move itself is a breaking change to the published `$schema` URL: the
 old root-level URL is not preserved as a frozen label, because no payload

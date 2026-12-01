@@ -2,8 +2,8 @@
 type: Incident
 title: pre failed for every consumer once the App gained a second installation
 description: An ownerless token mint worked only while the GitHub App had exactly one installation; pre now always names the owner, and a test pins that it never falls back.
-occurred: 2026-11-16
-guard: ../../__test__/pre.test.ts
+x-okfit-occurred: 2026-11-16
+x-okfit-guard: ../../__test__/pre.test.ts
 status: draft
 tags:
   - github
@@ -24,10 +24,10 @@ sources:
     title: "GitHubApp's installation discovery"
 generated:
   by: okfit/claude-code
-  at: 2026-11-21T21:05:58Z
-integrity:
+  at: 2026-12-01T22:32:50Z
+x-okfit-integrity:
   generated:
-    body: 00136a23b410d96c
+    body: d28ad476d1b5160c
 ---
 
 # pre failed for every consumer once the App gained a second installation
@@ -108,4 +108,4 @@ accounts it is installed on.[^github-app-kit] That consumer sets
 [^pre]: `../../src/pre.ts:31-35` (`readAppCredentials`), `:51-54`
     (`resolveAppOwner`), `:73-77` (the `provision` call)
 [^pre-test]: `../../__test__/pre.test.ts:57-106`
-[^github-app-kit]: `../../.repos/effected/packages/github/src/GitHubApp.ts:917-924`
+[^github-app-kit]: `../../.repos/effected/packages/github/src/GitHubApp.ts:906-916`
