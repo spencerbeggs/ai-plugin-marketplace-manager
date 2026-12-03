@@ -1,5 +1,14 @@
 # claude-code-marketplace-manager
 
+## 2.1.6
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| @effected/github | dependency | updated | ^0.34.1 | ^0.35.0 |
+| @effected/github-actions | dependency | updated | ^0.38.8 | ^0.38.10 |
+
 ## 2.1.5
 
 ### Dependencies
