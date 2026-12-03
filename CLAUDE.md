@@ -30,7 +30,9 @@ ref→sha resolution.
   `action.yml` and import-checks each bundle as part of the build.
   `tsconfig.json` extends `@effected/plugin/tsconfig/action.json` (`noEmit`,
   bundler resolution) — not the kit's `ecma.json`, which writes build info
-  into the committed `dist/`.
+  into the committed `dist/` — and then `@effected/plugin/tsconfig/effect.json`,
+  the Effect language-service rule profile (`compilerOptions.plugins` replaces
+  on `extends`, so never list plugins here without copying that entry).
 - Node ≥ 24.11; pnpm; Biome; Vitest (`@effected/memfs` is test-only — the
   in-memory checkout the filesystem tests run against).
 
@@ -38,7 +40,9 @@ ref→sha resolution.
 
 - `pnpm build` — bundle `src/` → `dist/` (run before committing action changes).
 - `pnpm test` / `pnpm test:coverage` — Vitest.
-- `pnpm typecheck` — `tsc --noEmit` via turbo.
+- `pnpm typecheck` — `effect-tsgo tsc --noEmit` via turbo: the TypeScript
+  compiler plus the Effect language service. An Effect error fails it; Effect
+  warnings do not.
 - `pnpm lint` / `pnpm lint:fix` — Biome. `pnpm lint:md` — markdownlint.
 - `pnpm schema:build` / `pnpm schema:check` — regenerate / verify the committed
   `schemas/2.0/{input,output}.json` (`schema:check` runs first in `ci:test`).

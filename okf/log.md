@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03
+
+* Updated Branch on GitHubError.kind, never on message prose
+
 ## 2026-12-01
 
 * Updated Bump the output schema version
