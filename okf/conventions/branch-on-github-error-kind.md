@@ -6,7 +6,7 @@ description: Discriminate library failures by their structured kind, match libra
 stale_after: 2027-03-13T00:00:00Z
 generated:
   by: okfit/claude-code
-  at: 2026-12-03T05:57:03Z
+  at: 2026-12-10T02:26:58Z
 tags:
   - architecture
 sources:
@@ -20,7 +20,7 @@ sources:
     resource: ../../.repos/effected/packages/github/src/PullRequest.ts
 x-okfit-integrity:
   generated:
-    body: 7d7e17ea642e2a98
+    body: c367180324c4d3b1
 ---
 
 # Branch on GitHubError.kind, never on message prose
@@ -50,5 +50,5 @@ recoverable race into a hard failure.
 
 [^manifest-committer]: ../../src/services/ManifestCommitter.ts:1,78-81,103-105
 [^github-error]: ../../.repos/effected/packages/github/src/GitHubError.ts:98,148,154,163,169
-[^git-branch]: ../../.repos/effected/packages/github/src/GitBranch.ts:42,219,222
-[^pull-request]: ../../.repos/effected/packages/github/src/PullRequest.ts:456-459
+[^git-branch]: ../../.repos/effected/packages/github/src/GitBranch.ts:43,220,223
+[^pull-request]: ../../.repos/effected/packages/github/src/PullRequest.ts:520-523
