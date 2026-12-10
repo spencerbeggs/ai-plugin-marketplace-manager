@@ -2,7 +2,7 @@
 	"repos": {
 		"effect": {
 			"url": "https://github.com/Effect-TS/effect.git",
-			"ref": "effect@4.2.0",
+			"ref": "effect@4.2.1",
 			"purpose": "Read-only Effect v4 source pinned to the tag matching the installed effect release — the authority on what v4 actually exports, plus the v3→v4 migration notes.",
 			"sparse": [
 				"packages/effect",
@@ -13,7 +13,7 @@
 		},
 		"effected": {
 			"url": "https://github.com/spencerbeggs/effected.git",
-			"ref": "@effected/github-actions@0.39.0",
+			"ref": "@effected/github-actions@0.42.0",
 			"purpose": "Read-only source for @effected/github-actions, @effected/github and @effected/jsonc — the libraries this action is built on. Pin tracks the installed @effected/github-actions version.",
 			"sparse": [
 				"packages/github-actions",
@@ -36,16 +36,16 @@
 			},
 			"notes": [
 				{
-					"id": "n-8d1c",
-					"date": "2026-12-03",
-					"ref": "@effected/github-actions@0.39.0",
-					"note": "The okf bundle cites this repo by LINE ANCHOR. Re-verified at this pin (`4ddf2c1`, the 0.38.8 -> 0.39.0 re-pin, Effect 4.2.0). ONE anchor moved: `okf/conventions/branch-on-github-error-kind.md` footnotes `PullRequest.ts` `setAutoMerge`, which went from 274-277 to 456-459 (PullRequest.ts grew by ~300 lines) and was re-pointed. The rest held: `packages/github/src/GitBranch.ts:47-64` is the `@remarks` block on `upsert` (line 64 ends `on the bare target head.`, `readonly upsert` at 66); the same concept footnotes `GitHubError.ts:98,148,154,163,169` (GitHubError.ts gained `isBadCredentials` at 261+, below every cited line) and `GitBranch.ts:42,219,222`; `okf/invariants/commit-calls-carry-no-identity.md` footnotes `GitCommit.ts:88-139` (`GitCommitShape`) and `GitCommit.ts:97-101` (`createCommit`'s options); `okf/incidents/app-installation-owner.md` footnotes `GitHubApp.ts:906-916` (the owner-named \"not installed\" branch, message at 913). GitBranch.ts, GitCommit.ts and GitHubApp.ts are byte-identical to the 0.38.8 pin. Verify with `grep -nF '<cited line text>' <file>`, never by eyeballing a `sed -n 'A,Bp'` range. Re-check every one on any re-pin. Separately, `git describe --tags` here reports a sibling package's tag, not this pin's; check the gitlink (`4ddf2c1`) via repos_inspect instead."
+					"id": "n-e84b",
+					"date": "2026-12-10",
+					"ref": "@effected/github-actions@0.42.0",
+					"note": "The okf bundle cites this repo by LINE ANCHOR. Re-verified at this pin (`cbc1532`, the 0.39.0 -> 0.42.0 re-pin, Effect 4.2.1) with `grep -nF '<cited line text>' <file>`. Every cited line kept its text but most moved, and were re-pointed: `GitBranch.ts` +1 (create doc 43, `upsert` @remarks block 48-65 with `readonly upsert` at 67, the `alreadyExists` comment 220 and `catchIf` 223), cited in okf/conventions/branch-on-github-error-kind.md as `:43,220,223`; `GitCommit.ts` +1 (`GitCommitShape` 89-140, `createCommit` options 98-102, still message/tree/parents only with no author/committer/signature anywhere in the shape), cited in okf/invariants/commit-calls-carry-no-identity.md; `GitHubApp.ts` owner-named \"not installed\" branch 906-916 -> 945-955 (message at 952), cited in okf/incidents/app-installation-owner.md; `PullRequest.ts` `setAutoMerge` 456-459 -> 520-523. `GitHubError.ts` is byte-identical to the 0.39.0 pin, so its anchors `:98,148,154,163,169` held. Re-check every one on any re-pin. `git describe --tags` here reports a sibling package's tag (e.g. `@effected/ai-plugins@0.57.6`), not this pin's; check the gitlink via repos_inspect instead."
 				},
 				{
-					"id": "n-00b9",
-					"date": "2026-12-03",
-					"ref": "@effected/github-actions@0.39.0",
-					"note": "A fetch with `--recurse-submodules` (= yes) prints one `Could not access submodule '.repos/<name>'` warning per nested gitlink and `Errors during submodule fetch: .repos/effected`, exit 1. This is EXPECTED and harmless — git descends into effected and warns for each of its nested gitlinks precisely because they are uninitialized, which is the state we want. At this pin (`4ddf2c1`) effected carries ELEVEN submodules of its own, not nine (`markdownlint` and `pnpm` joined cmark-gfm, commonmark-js, commonmark-spec, effect, mdast and the four mdast-util-* repos); `git -C .repos/effected submodule status` shows all eleven with a leading `-`. The fetch behaviour itself was last reproduced on git 2.56.0 at the 0.38.8 pin and not re-run here. Do NOT try to fix it in this repo: verified against git 2.54.0 that `fetch.recurseSubmodules=false` and `submodule..repos/effected.fetchRecurseSubmodules=false` are both overridden by the explicit command-line flag, and adding `.gitmodules` to this entry's `sparse` changes nothing. `submodule..repos/effected.active=false` would silence it but makes `git submodule status` read uninitialized and every drift report claim missingWorktree — off-limits. `git fetch origin` and `--recurse-submodules=on-demand` are both silent, so the fix belongs in whatever client passes the flag (GitKraken's fetch-submodules setting). Separately: orphaned nested gitdirs can accumulate at `.git/modules/.repos/effected/modules/.repos/*` from some earlier recursive init — unversioned local metadata, safe to `rm -rf`, and NOT the cause of the warnings."
+					"id": "n-a848",
+					"date": "2026-12-10",
+					"ref": "@effected/github-actions@0.42.0",
+					"note": "A fetch with `--recurse-submodules` (= yes) prints one `Could not access submodule '.repos/<name>'` warning per nested gitlink and `Errors during submodule fetch: .repos/effected`, exit 1. This is EXPECTED and harmless: git descends into effected and warns for each of its nested gitlinks precisely because they are uninitialized, which is the state we want. Re-checked at this pin (`cbc1532`, @effected/github-actions@0.42.0): effected still carries ELEVEN submodules of its own (cmark-gfm, commonmark-js, commonmark-spec, effect, markdownlint, mdast, the four mdast-util-* repos, pnpm), and `git -C .repos/effected submodule status` shows all eleven with a leading `-`. The fetch behaviour itself was last reproduced on git 2.56.0 at the 0.38.8 pin and not re-run here. Do NOT try to fix it in this repo: verified against git 2.54.0 that `fetch.recurseSubmodules=false` and `submodule..repos/effected.fetchRecurseSubmodules=false` are both overridden by the explicit command-line flag, and adding `.gitmodules` to this entry's `sparse` changes nothing. `submodule..repos/effected.active=false` would silence it but makes `git submodule status` read uninitialized and every drift report claim missingWorktree, so it is off-limits. `git fetch origin` and `--recurse-submodules=on-demand` are both silent, so the fix belongs in whatever client passes the flag (GitKraken's fetch-submodules setting). Separately: orphaned nested gitdirs can accumulate at `.git/modules/.repos/effected/modules/.repos/*` from some earlier recursive init. They are unversioned local metadata, safe to `rm -rf`, and NOT the cause of the warnings."
 				}
 			]
 		}

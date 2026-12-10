@@ -14,10 +14,10 @@ sources:
     resource: ../../__test__/services/ManifestCommitter.test.ts
 generated:
   by: okfit/claude-code
-  at: 2026-11-05T23:25:35Z
+  at: 2026-12-10T02:26:58Z
 x-okfit-integrity:
   generated:
-    body: bfa8b21584bcb6e3
+    body: c27799ca6f950e91
 ---
 
 # Commit calls carry no identity
@@ -60,9 +60,9 @@ invariant makes structural.
 
 [^git-commit-shape]: `GitCommitShape.createCommit`'s three-field options
     type is declared at
-    `../../.repos/effected/packages/github/src/GitCommit.ts:97-101`, inside
+    `../../.repos/effected/packages/github/src/GitCommit.ts:98-102`, inside
     the wider interface at
-    `../../.repos/effected/packages/github/src/GitCommit.ts:88-139`.
+    `../../.repos/effected/packages/github/src/GitCommit.ts:89-140`.
 [^manifest-committer-test]: "B1: never passes an author, committer or
     signature field" is at
     `../../__test__/services/ManifestCommitter.test.ts:334-348`; the

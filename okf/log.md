@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-10
+
+* Updated Branch on GitHubError.kind, never on message prose
+* Updated Commit calls carry no identity
+* Updated pre failed for every consumer once the App gained a second installation
+
 ## 2026-12-03
 
 * Updated Branch on GitHubError.kind, never on message prose
