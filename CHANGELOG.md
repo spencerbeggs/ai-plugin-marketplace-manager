@@ -1,5 +1,27 @@
 # claude-code-marketplace-manager
 
+## 2.1.10
+
+### Refactoring
+
+- The key that de-duplicates patches per marketplace and plugin no longer uses a NUL separator, which keeps the bundled `dist/main.js` plain text. Inputs, outputs and commits are unchanged. [#290][#290]
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| @effected/github | dependency | updated | ^0.38.0 | ^0.44.0 |
+| @effected/github-actions | dependency | updated | ^0.42.0 | ^0.46.9 |
+| @effected/schemastore | dependency | updated | ^0.37.4 | ^0.38.4 |
+
+[#290][#290]
+
+### Thanks
+
+Thanks to [@spencerbeggs](https://github.com/spencerbeggs) for their contributions!
+
+[#290]: https://github.com/spencerbeggs/ai-plugin-marketplace-manager/pull/290
+
 ## 2.1.9
 
 ### Dependencies
