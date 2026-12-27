@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-23
+
+* Updated Branch on GitHubError.kind, never on message prose
+* Updated pre failed for every consumer once the App gained a second installation
+
 ## 2026-12-10
 
 * Updated Branch on GitHubError.kind, never on message prose

@@ -1,6 +1,6 @@
 {
 	"name": "ai-plugin-marketplace-manager",
-	"version": "2.1.9",
+	"version": "2.1.10",
 	"private": true,
 	"description": "GitHub Action that repins plugin sources in Claude Code and GitHub Copilot marketplace manifests as verified commits or pull requests.",
 	"keywords": ["github-action", "claude-code", "github-copilot", "agent-plugins", "marketplace-manifest"],
@@ -57,7 +57,7 @@
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.29.0",
+			"version": "12.30.1",
 			"onFail": "download"
 		},
 		"runtime": [

@@ -37,6 +37,7 @@ export interface ChangeRecord {
 /**
  * Identity of one plugin entry across manifests: the `(marketplace, name)`
  * pair. One name routinely appears in both marketplaces, and those are two
- * entries in two files.
+ * entries in two files. A marketplace id never contains `:`, so the key is
+ * unambiguous whatever the name holds.
  */
-export const pluginKey = (marketplace: MarketplaceId, name: string): string => `${marketplace}\u0000${name}`;
+export const pluginKey = (marketplace: MarketplaceId, name: string): string => `${marketplace}:${name}`;

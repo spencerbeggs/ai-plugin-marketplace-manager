@@ -24,10 +24,10 @@ sources:
     title: "GitHubApp's installation discovery"
 generated:
   by: okfit/claude-code
-  at: 2026-12-10T02:26:58Z
+  at: 2026-12-23T19:56:00Z
 x-okfit-integrity:
   generated:
-    body: 185b0e9fc1d2efda
+    body: 0ae0b562a0d7558a
 ---
 
 # pre failed for every consumer once the App gained a second installation
@@ -108,4 +108,4 @@ accounts it is installed on.[^github-app-kit] That consumer sets
 [^pre]: `../../src/pre.ts:31-35` (`readAppCredentials`), `:51-54`
     (`resolveAppOwner`), `:73-77` (the `provision` call)
 [^pre-test]: `../../__test__/pre.test.ts:57-106`
-[^github-app-kit]: `../../.repos/effected/packages/github/src/GitHubApp.ts:945-955`
+[^github-app-kit]: `../../.repos/effected/packages/github/src/GitHubApp.ts:1139-1149`
