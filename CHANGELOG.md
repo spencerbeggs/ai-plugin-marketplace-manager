@@ -1,5 +1,24 @@
 # claude-code-marketplace-manager
 
+## 2.1.12
+
+### Dependencies
+
+| Dependency | Type | Action | From | To |
+| --- | --- | --- | --- | --- |
+| @effected/github | dependency | updated | ^0.47.0 | ^0.47.1 |
+| @effected/github-actions | dependency | updated | ^0.47.0 | ^0.47.1 |
+| @effected/jsonc | dependency | updated | ^0.28.0 | ^0.28.1 |
+| @effected/schemastore | dependency | updated | ^0.39.0 | ^0.39.1 |
+
+[#295][#295]
+
+### Thanks
+
+Thanks to [@spencerbeggs](https://github.com/apps/spencerbeggs) for their contributions!
+
+[#295]: https://github.com/spencerbeggs/ai-plugin-marketplace-manager/pull/295
+
 ## 2.1.11
 
 ### Dependencies
